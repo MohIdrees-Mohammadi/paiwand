@@ -16,20 +16,20 @@ const XIcon = ({ size = 20 }) => (
 const SocialIcons = () => {
   const icons = [
     { href: "#", icon: <Facebook size={20} />, bg: "bg-blue-600" },
-    { href: "#", icon: <XIcon size={20} />, bg: "bg-black" }, // X instead of Twitter
     { href: "#", icon: <Instagram size={20} />, bg: "bg-pink-600" },
     { href: "#", icon: <Linkedin size={20} />, bg: "bg-blue-700" },
+    { href: "#", icon: <XIcon size={20} />, bg: "bg-black" }, // X instead of Twitter
   ];
 
   return (
-    <div className="fixed top-[60%] right-0 transform -translate-y-1/2 flex flex-col gap-3 z-50">
+    <div className="hidden fixed top-[76%] left-0 transform -translate-y-1/2 lg:flex flex-col gap-3 z-50">
       {icons.map((item, index) => (
         <a
           key={index}
           href={item.href}
           target="_blank"
           rel="noopener noreferrer"
-          className={`w-12 h-12 flex items-center justify-center text-white rounded-l-md transition-transform transform hover:-translate-x-2 ${item.bg}`}
+          className={`w-12 h-12 flex items-center justify-center text-white rounded-r-md transition-transform transform hover:translate-x-2 ${item.bg}`}
         >
           {item.icon}
         </a>

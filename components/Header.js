@@ -21,7 +21,10 @@ export default function Header() {
         { name: "Community Advocacy", href: "/categories/community-advocacy" },
         { name: "Immigration Advice", href: "/categories/immigration-advice" },
         { name: "Mental Health", href: "/categories/mental-health" },
-        { name: "Semi-Independent Accommodation", href: "/categories/semi-independent-accommodation" },
+        {
+          name: "Semi-Independent Accommodation",
+          href: "/categories/semi-independent-accommodation",
+        },
         { name: "Youth Projects", href: "/categories/youth-projects" },
         { name: "Education Projects", href: "/categories/education-projects" },
         { name: "Our Stories", href: "/categories/our-stories" },
@@ -35,7 +38,7 @@ export default function Header() {
     { name: "Useful Links", href: "/links" },
   ];
 
-  // Close dropdown when clicking outside
+  // Close dropdown on outside click
   useEffect(() => {
     function handleClickOutside(event) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -47,15 +50,19 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-md transition-shadow duration-300">
-      <div className="container mx-auto flex items-center justify-between px-6 py-4">
+    <header className="sticky top-0 z-50 bg-white shadow-md transition-all duration-300">
+      <div className=" mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-20 py-3 sm:py-4">
         {/* Logo */}
         <Link href="/" className="flex items-center space-x-2">
-          <img src="/Paiwand-Logo.png" alt="Paiwand Logo" className="w-40" />
+          <img
+            src="/Paiwand-Logo.png"
+            alt="Paiwand Logo"
+            className="w-32 sm:w-40 h-auto object-contain"
+          />
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center space-x-6 text-gray-700 font-medium relative">
+        <nav className="hidden lg:flex items-center space-x-6 text-gray-700 font-medium relative">
           {navItems.map((item) =>
             item.children ? (
               <div key={item.name} className="relative" ref={dropdownRef}>
@@ -64,24 +71,34 @@ export default function Header() {
                     openDropdown === item.name ? "text-blue-600" : ""
                   }`}
                   onClick={() =>
-                    setOpenDropdown(openDropdown === item.name ? null : item.name)
+                    setOpenDropdown(
+                      openDropdown === item.name ? null : item.name
+                    )
                   }
                   aria-haspopup="true"
                   aria-expanded={openDropdown === item.name}
                 >
-                  {item.name} <ChevronDown size={16} />
+                  {item.name}
+                  <ChevronDown
+                    size={16}
+                    className={`transition-transform duration-200 ${
+                      openDropdown === item.name ? "rotate-180" : ""
+                    }`}
+                  />
                 </button>
 
                 {/* Dropdown */}
                 {openDropdown === item.name && (
-                  <div className="absolute left-0 mt-2 w-60 rounded-lg bg-white shadow-lg border border-gray-200 animate-fadeIn">
+                  <div className="absolute left-0 mt-3 w-64 rounded-lg bg-white shadow-xl border border-gray-200 animate-fadeIn">
                     <ul className="flex flex-col py-2">
                       {item.children.map((child) => (
                         <li key={child.name}>
                           <Link
                             href={child.href}
                             className={`block px-4 py-2 text-gray-700 rounded hover:bg-blue-50 hover:text-blue-600 transition-colors ${
-                              pathname === child.href ? "bg-blue-50 text-blue-600 font-semibold" : ""
+                              pathname === child.href
+                                ? "bg-blue-50 text-blue-600 font-semibold"
+                                : ""
                             }`}
                             onClick={() => setOpenDropdown(null)}
                           >
@@ -110,14 +127,14 @@ export default function Header() {
         {/* Donate Button */}
         <Link
           href="/donate"
-          className="hidden md:inline-block rounded-full bg-blue-600 px-5 py-2 text-white font-semibold shadow hover:bg-blue-700 transition"
+          className="hidden lg:inline-block rounded-sm bg-blue-600 px-5 py-2 text-white font-semibold shadow hover:bg-blue-700 transition"
         >
           Donate
         </Link>
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden p-2 rounded-md hover:bg-gray-100 transition"
+          className="lg:hidden p-2 rounded-md hover:bg-gray-100 transition"
           onClick={() => setIsOpen(!isOpen)}
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -126,16 +143,19 @@ export default function Header() {
 
       {/* Mobile Navigation */}
       {isOpen && (
-        <div className="md:hidden bg-white border-t shadow-lg animate-slideDown">
+        <div className="lg:hidden bg-white border-t shadow-lg animate-slideDown">
           <nav className="flex flex-col space-y-3 p-4 text-gray-700 font-medium">
             {navItems.map((item) =>
               item.children ? (
                 <details key={item.name} className="group">
-                  <summary className="cursor-pointer list-none flex items-center justify-between rounded-lg p-2 hover:bg-blue-50 transition">
-                    {item.name}
-                    <ChevronDown size={16} className="ml-2" />
+                  <summary className="cursor-pointer flex items-center justify-between rounded-lg p-2 hover:bg-blue-50 transition">
+                    <span>{item.name}</span>
+                    <ChevronDown
+                      size={16}
+                      className="ml-2 transition-transform group-open:rotate-180"
+                    />
                   </summary>
-                  <ul className="ml-4 mt-2 space-y-2 border-l pl-4 border-gray-200">
+                  <ul className="ml-3 mt-2 space-y-2 border-l pl-3 border-gray-200">
                     {item.children.map((child) => (
                       <li key={child.name}>
                         <Link
@@ -160,9 +180,11 @@ export default function Header() {
                 </Link>
               )
             )}
+
+            {/* Mobile Donate Button */}
             <Link
               href="/donate"
-              className="rounded-full bg-blue-600 px-5 py-2 text-white font-semibold shadow hover:bg-blue-700 transition text-center"
+              className="rounded bg-blue-600 px-5 py-2 text-white font-semibold shadow hover:bg-blue-700 transition text-center"
             >
               Donate
             </Link>

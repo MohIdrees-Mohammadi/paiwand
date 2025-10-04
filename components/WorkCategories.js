@@ -12,7 +12,7 @@ const categories = [
   },
   {
     title: "Immigration Advice",
-    slug: "immigration-advice",
+    slug: "immigration-services",
     description: "Guidance for migrants and refugees.",
     icon: <UserCheck size={36} />,
   },
@@ -24,7 +24,7 @@ const categories = [
   },
   {
     title: "Semi-Independent Accommodation",
-    slug: "semi-independent-accommodation",
+    slug: "semi-independ",
     description: "Safe housing for young people.",
     icon: <Home size={36} />,
   },
@@ -56,11 +56,11 @@ const categories = [
 
 export default function WorkCategories() {
   return (
-    <section className="py-20 px-6 bg-gradient-to-tr from-gray-50 to-blue-50">
+    <section className="min-h-[80vh] pt-20 px-6 bg-gradient-to-tr from-gray-50 to-blue-50">
       <h2 className="text-4xl font-bold text-center mb-12 text-gray-800">Working Area</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 max-w-7xl mx-auto cursor-pointer">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 max-w-7xl mx-auto cursor-pointer pb-20">
         {categories.map((cat, index) => (
-          <Link key={index} href={`/categories/${cat.slug}`}>
+          <Link key={index} href={`/${cat.slug}`}>
             <div className="backdrop-blur-md bg-white/20 border border-blue-100 rounded-2xl p-8 flex flex-col items-center text-center transition-transform transform hover:-translate-y-3 hover:shadow-2xl duration-300">
               <div className="mb-4 text-blue-600">{cat.icon}</div>
               <h3 className="text-xl font-semibold mb-2 text-gray-900">{cat.title}</h3>
@@ -72,3 +72,4 @@ export default function WorkCategories() {
     </section>
   );
 }
+                                                                              

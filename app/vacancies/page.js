@@ -19,6 +19,7 @@ import {
   Laptop,
   Gavel,
 } from "lucide-react";
+import HeroBanner from "@/components/HeroBanner";
 
 const volunteerRoles = [
   {
@@ -156,147 +157,160 @@ const trusteeVacancies = [
 
 export default function CombinedVolunteerVacancies() {
   return (
-    <section className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Vacancies Header */}
-        <h2 className="text-4xl font-bold text-gray-900 text-center mb-12">
-          Vacancies
-        </h2>
+    <>
+      <HeroBanner
+        heading="Work With Us"
+        paragraph="At Paiwand, our staff and volunteers are at the heart of everything we do. Whether you’re helping with accommodation, education, or advocacy, your role can change lives. Discover opportunities to join our dedicated team."
+        button="See Open Roles"
+        link="#list"
+      />
 
-        {/* Hero Images */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          {vacancies.map((item, index) => (
-            <div
-              key={index}
-              className="rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition"
-            >
-              <Image
-                src={item.src}
-                alt={item.alt}
-                width={400}
-                height={300}
-                className="w-full h-56 object-cover"
-              />
+      <section className="bg-gradient-to-b from-gray-100 to-white pb-25">
+        <div className="max-w-7xl mx-auto px-6 pt-15 space-y-20">
+
+          <section className="space-y-20 min-h-[50vh] ">
+           
+
+
+
+            {/* Hero Images */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {vacancies.map((item, index) => (
+                <div
+                  key={index}
+                  className="rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-transform transform hover:scale-105"
+                >
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    width={400}
+                    height={300}
+                    className="w-full h-56 object-cover"
+                  />
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
 
-        {/* Intro Text */}
-        <p className="text-lg text-gray-700 leading-relaxed max-w-4xl mx-auto text-center mb-20">
-          Join our mission to show solidarity and support for refugees, asylum seekers, and migrants in the UK. More than 2,000 people a year rely on our community organisation in London. Whether you want to donate or volunteer, your help makes a huge difference.
-        </p>
+            {/* Intro Text */}
+            <p className="text-lg lg:text-xl text-gray-700 leading-relaxed max-w-4xl mx-auto text-center">
+              Join our mission to show solidarity and support for refugees, asylum seekers, and migrants in the UK. More than 2,000 people a year rely on our community organisation in London. Whether you want to donate or volunteer, your help makes a huge difference.
+            </p>
+          </section>
 
-        {/* Paid Vacancies */}
-        <div className="mb-20">
-          <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">
-            Paid Vacancies
-          </h3>
-          <Accordion type="single" collapsible className="space-y-4 max-w-4xl mx-auto">
-            {paidVacancies.map((job, i) => (
-              <AccordionItem
-                key={i}
-                value={`paid-${i}`}
-                className="border rounded-xl shadow-sm"
-              >
-                <AccordionTrigger className="text-lg font-semibold text-blue-800 px-4 py-3 hover:bg-blue-50 rounded-t-xl">
-                  {job.title}
-                </AccordionTrigger>
-                <AccordionContent className="bg-white px-6 py-5 text-gray-700 rounded-b-xl">
-                  {job.description}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-
-        {/* Volunteer Images */}
-        <div className="mb-20">
-          <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">
-            Volunteer Vacancies
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-            {volunteerImages.map((item, index) => (
-              <div
-                key={index}
-                className="rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition"
-              >
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  width={400}
-                  height={300}
-                  className="w-full h-56 object-cover"
-                />
-              </div>
-            ))}
-          </div>
-          <p className="text-lg text-gray-700 leading-relaxed max-w-4xl mx-auto text-center mb-10">
-            We have around 100 community volunteers who help us deliver our services. Flexible roles are available depending on your skills and availability, including hybrid options.
-          </p>
-        </div>
-
-        {/* Volunteer Roles Accordion */}
-        <div className="mb-20">
-          <h2 className="text-3xl font-bold text-center text-blue-700 mb-10">
-            Volunteer Roles
-          </h2>
-          <Accordion type="single" collapsible className="space-y-4 max-w-4xl mx-auto">
-            {volunteerRoles.map((role, i) => {
-              const Icon = role.icon;
-              return (
-                <AccordionItem key={i} value={`role-${i}`} className="border rounded-xl shadow-sm">
-                  <AccordionTrigger className="text-lg font-semibold text-blue-800 px-4 py-3 hover:bg-blue-50 rounded-t-xl">
-                    <div className="flex items-center gap-3">
-                      <Icon className="h-5 w-5 text-blue-600" />
-                      {role.title}
-                    </div>
+          {/* Paid Vacancies Accordion */}
+          <div className="space-y-10">
+            <h3 className="text-2xl lg:text-3xl font-bold text-gray-900 text-left">
+              Paid Vacancies
+            </h3>
+            <Accordion type="single" collapsible className="space-y-5 max-w-7xl mx-auto" defaultValue="paid-0">
+              {paidVacancies.map((job, i) => (
+                <AccordionItem
+                  key={i}
+                  value={`paid-${i}`}
+                  className="rounded-2xl bg-[#f9fbff] shadow-sm overflow-hidden"
+                >
+                  <AccordionTrigger className="grid grid-cols-[auto_1fr_auto] items-center gap-4 px-6 py-4 text-lg font-semibold text-gray-800 min-h-[64px] hover:bg-indigo-50 transition">
+                    <span className="flex items-center justify-center w-10 h-10 rounded-full bg-blue-600 text-white flex-shrink-0">
+                      <BookOpen size={20} />
+                    </span>
+                    <span className="text-left leading-tight">{job.title}</span>
                   </AccordionTrigger>
-                  <AccordionContent className="bg-white px-6 py-5 text-gray-700 rounded-b-xl">
-                    <p className="mb-4 leading-relaxed">{role.content}</p>
-                    <Button asChild>
-                      <a href={role.apply} target="_blank" rel="noopener noreferrer">
-                        Apply Now
-                      </a>
-                    </Button>
+                  <AccordionContent className="pl-20 pr-6 pb-6 text-gray-600 leading-relaxed">
+                    {job.description}
                   </AccordionContent>
                 </AccordionItem>
-              );
-            })}
-          </Accordion>
-        </div>
-
-        {/* Trustee Roles */}
-        <div>
-          <h3 className="text-2xl font-bold text-gray-900 mb-10 text-center">
-            Trustee & Specialist Volunteer Roles
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {trusteeVacancies.map((role, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-xl shadow-md hover:shadow-lg transition p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <h4 className="text-lg font-semibold text-gray-900 mb-3">
-                    {role.title}
-                  </h4>
-                  <p className="text-sm text-gray-600 leading-relaxed mb-4">
-                    {role.description}
-                  </p>
-                </div>
-                <Button
-                  asChild
-                  className="mt-auto w-fit bg-blue-600 hover:bg-blue-700 text-white"
-                >
-                  <a href={role.link} target="_blank" rel="noopener noreferrer">
-                    Apply on Indeed
-                  </a>
-                </Button>
-              </div>
-            ))}
+              ))}
+            </Accordion>
           </div>
+
+          {/* Volunteer Images */}
+          <div className="space-y-10 pt-12">
+            <h3 className="text-2xl lg:text-3xl font-bold text-gray-900 text-left">
+              Volunteer Vacancies
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {volunteerImages.map((item, index) => (
+                <div
+                  key={index}
+                  className="rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-transform transform hover:scale-105"
+                >
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    width={400}
+                    height={300}
+                    className="w-full h-56 object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+            <p className="text-lg lg:text-xl text-gray-700 leading-relaxed max-w-4xl mx-auto text-center">
+              We have around 100 community volunteers who help us deliver our services. Flexible roles are available depending on your skills and availability, including hybrid options.
+            </p>
+          </div>
+
+          {/* Volunteer Roles Accordion */}
+          <div className="space-y-10 pt-12">
+            <h2 className="text-3xl lg:text-4xl font-bold text-left text-gray-900 mb-12">
+              Volunteer Roles
+            </h2>
+            <Accordion type="single" collapsible className="space-y-5 max-w-7xl mx-auto" defaultValue="role-0">
+              {volunteerRoles.map((role, i) => {
+                const Icon = role.icon;
+                return (
+                  <AccordionItem key={i} value={`role-${i}`} className="rounded-2xl bg-[#f9fbff] shadow-sm overflow-hidden">
+                    <AccordionTrigger className="grid grid-cols-[auto_1fr_auto] items-center gap-4 px-6 py-4 text-lg font-semibold text-gray-800 min-h-[64px] hover:bg-indigo-50 transition">
+                      <span className="flex items-center justify-center w-10 h-10 rounded-full bg-blue-600 text-white flex-shrink-0">
+                        <Icon size={20} />
+                      </span>
+                      <span className="text-left leading-tight">{role.title}</span>
+                    </AccordionTrigger>
+                    <AccordionContent className="pl-20 pr-6 pb-6 text-gray-600 leading-relaxed space-y-4">
+                      <p>{role.content}</p>
+                      <Button asChild className="mt-2">
+                        <a href={role.apply} target="_blank" rel="noopener noreferrer">
+                          Apply Now
+                        </a>
+                      </Button>
+                    </AccordionContent>
+                  </AccordionItem>
+                );
+              })}
+            </Accordion>
+          </div>
+
+          {/* Trustee Roles */}
+          <div id="list" className="space-y-10 pt-20">
+            <h3 className="text-4xl lg:text-5xl font-bold text-gray-900 text-left mb-15">
+              Trustee & Specialist Volunteer Roles
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {trusteeVacancies.map((role, index) => (
+                <div
+                  key={index}
+                  className="bg-white rounded-2xl shadow-sm hover:shadow-lg transition p-6 flex flex-col justify-between"
+                >
+                  <div>
+                    <h4 className="text-lg font-semibold text-gray-900 mb-3">
+                      {role.title}
+                    </h4>
+                    <p className="text-gray-600 leading-relaxed">{role.description}</p>
+                  </div>
+                  <Button
+                    asChild
+                    className="mt-4 w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white"
+                  >
+                    <a href={role.link} target="_blank" rel="noopener noreferrer">
+                      Apply on Indeed
+                    </a>
+                  </Button>
+                </div>
+              ))}
+            </div>
+          </div>
+
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

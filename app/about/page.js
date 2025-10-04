@@ -14,7 +14,7 @@ export default function about() {
             "url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80')",
         }}
       >
-        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-l from-blue-700/70 via-blue-500/40 to-black/90 blur-in-lg" />
         <div className="relative max-w-6xl mx-auto px-6 text-white z-10">
           <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight">
             About Afghan Association Paiwand Ltd
@@ -29,10 +29,10 @@ export default function about() {
       </div>
 
       {/* Our Story + Video */}
-      <div className="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-12">
+      <div className="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-12">
         {/* Story */}
         <div>
-          <h2 className="text-2xl font-bold text-indigo-700 mb-4">Our Story</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">Our Story</h2>
           <div className="space-y-4 text-gray-700 leading-relaxed">
             <p>
               In 2002, a group of six friends who had fled conflict in
@@ -55,7 +55,7 @@ export default function about() {
 
         {/* Video */}
         <div>
-          <span className="text-sm text-indigo-600 font-medium mb-3 block">
+          <span className="text-sm text-gray-900 font-medium mb-3 block">
             A Trusted Community Organisation Serving Refugees in North West
             London
           </span>
@@ -73,14 +73,14 @@ export default function about() {
       </div>
 
       {/* Our Values & Services */}
-      <div className="bg-gray-50 py-16">
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12">
+      <div className="bg-gradient-to-b from-blue-500 to-white py-16">
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12">
           {/* Values */}
           <div>
-            <h2 className="text-2xl font-bold text-indigo-700 mb-6">
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">
               Our Values
             </h2>
-            <ul className="space-y-4 text-gray-700">
+            <ul className="space-y-4 text-gray-700">                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
               <li>
                 <strong>Friendship –</strong> We stand in solidarity and
                 friendship alongside all refugees and migrants.
@@ -102,7 +102,7 @@ export default function about() {
 
           {/* Services */}
           <div>
-            <h2 className="text-2xl font-bold text-indigo-700 mb-6">
+            <h2 className="text-2xl font-bold text-gray-900 mb-6">
               Our Services
             </h2>
             <p className="text-gray-700 mb-4">
@@ -112,7 +112,7 @@ export default function about() {
               teenagers living alone in the UK and adults facing challenges such
               as:
             </p>
-            <ul className="list-disc list-inside text-indigo-700 space-y-2">
+            <ul className="list-disc list-inside text-gray-900 space-y-2">
               <li>Housing and Benefits</li>
               <li>Mental Health</li>
               <li>Employment</li>
@@ -123,12 +123,12 @@ export default function about() {
         </div>
 
         {/* Accreditation */}
-        <div className="max-w-6xl mx-auto px-6 mt-12">
-          <div className="bg-white border border-gray-200 shadow-md rounded-lg p-6">
-            <h2 className="text-xl font-bold text-indigo-700 mb-3">
+        <div className="max-w-7xl mx-auto px-6 mt-12">
+          <div className="bg-gradient-to-l from-blue-400 to-blue-500 border shadow-sm rounded-lg p-6">
+            <h2 className="text-xl font-bold text-gray-100 mb-3">
               Accreditation
             </h2>
-            <p className="text-gray-700">
+            <p className="text-gray-100">
               ICO Reg No: <strong>Z3838429</strong> <br />
               OISC Reg No: <strong>N201000017</strong> <br />
               Paiwand is a member of the Immigration Law Practitioners’
